@@ -108,10 +108,9 @@ def export_and_validate():
     print(f"Menyimpan hasil akhir ke format Parquet di: {output_path}")
     df_final.write.mode("overwrite").parquet("/opt/airflow/data/output/fact_transactions_parquet")
 
-    # Validasi
-    # FIX THE READER
-    df_check = spark.read.option("header", "true").csv(output_path)
-    
+    # Validasi: baca kembali hasil Parquet yang baru ditulis
+    df_check = spark.read.parquet(output_path)
+
     print(f"PROSES BERHASIL! Total baris yang disimpan di output akhir: {df_check.count()}")
     spark.stop()
 
