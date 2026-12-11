@@ -17,6 +17,8 @@ Pipeline ini menghasilkan satu tabel, satu baris per barang yang dipesan, dengan
 
 ## Alur pemrosesan
 
+![Desain sistem](docs/desain-sistem.png)
+
 ```
 orders.csv (1.000 pesanan)     order_items.csv (2.480 baris barang)
             \                         /
